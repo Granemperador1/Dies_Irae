@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import api from "../utils/axiosConfig";
+import FileUpload from "../components/FileUpload";
 import {
   COLORS,
   FONTS,
@@ -32,6 +33,9 @@ const ProfesorCursos = () => {
     estado: "activo",
   });
   const [creandoCurso, setCreandoCurso] = useState(false);
+  const [imagenSubida, setImagenSubida] = useState(null);
+  const [uploadSuccess, setUploadSuccess] = useState("");
+  const [uploadError, setUploadError] = useState("");
 
   const navigate = useNavigate();
   const { usuario } = useAuth();
@@ -53,6 +57,26 @@ const ProfesorCursos = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleImageUpload = (data) => {
+    console.log("Imagen subida exitosamente:", data);
+    setImagenSubida(data.url);
+    setFormCurso({ ...formCurso, imagen: data.url });
+    setUploadSuccess("Imagen subida exitosamente");
+    setUploadError("");
+    
+    // Limpiar mensaje después de 3 segundos
+    setTimeout(() => setUploadSuccess(""), 3000);
+  };
+
+  const handleUploadError = (error) => {
+    console.error("Error al subir imagen:", error);
+    setUploadError(error);
+    setUploadSuccess("");
+    
+    // Limpiar mensaje después de 5 segundos
+    setTimeout(() => setUploadError(""), 5000);
   };
 
   const handleCrearCurso = async (e) => {
@@ -78,6 +102,9 @@ const ProfesorCursos = () => {
         nivel: "principiante",
         estado: "activo",
       });
+      setImagenSubida(null);
+      setUploadSuccess("");
+      setUploadError("");
       fetchCursos(); // Recargar datos
     } catch (error) {
       console.error("Error al crear curso:", error);
@@ -873,24 +900,88 @@ const ProfesorCursos = () => {
                       color: COLORS.text,
                     }}
                   >
-                    URL de Imagen
+                    Imagen del Curso
                   </label>
-                  <input
-                    type="url"
-                    value={formCurso.imagen}
-                    onChange={(e) => setFormCurso({...formCurso, imagen: e.target.value})}
-                    placeholder="https://ejemplo.com/imagen.jpg"
+                  
+                  {/* Vista previa de la imagen */}
+                  {imagenSubida && (
+                    <div
+                      style={{
+                        marginBottom: SPACING[3],
+                        textAlign: "center",
+                      }}
+                    >
+                      <img
+                        src={imagenSubida}
+                        alt="Vista previa"
+                        style={{
+                          width: "200px",
+                          height: "120px",
+                          objectFit: "cover",
+                          borderRadius: BORDER_RADIUS.md,
+                          border: `2px solid ${COLORS.primary}`,
+                        }}
+                      />
+                    </div>
+                  )}
+
+                  {/* Componente de subida de archivos */}
+                  <FileUpload
+                    type="course"
+                    onUploadSuccess={handleImageUpload}
+                    onUploadError={handleUploadError}
+                    maxSize={2048} // 2MB
                     style={{
-                      width: "100%",
-                      padding: SPACING[3],
-                      borderRadius: BORDER_RADIUS.md,
-                      border: `1px solid ${COLORS.border}`,
-                      background: COLORS.background,
-                      color: COLORS.text,
-                      fontSize: FONT_SIZES.md,
-                      outline: "none",
+                      marginBottom: SPACING[3],
                     }}
                   />
+
+                  {/* Mensajes de estado */}
+                  {uploadSuccess && (
+                    <div
+                      style={{
+                        background: `${COLORS.success}15`,
+                        border: `1px solid ${COLORS.success}`,
+                        color: COLORS.success,
+                        padding: SPACING[2],
+                        borderRadius: BORDER_RADIUS.md,
+                        marginBottom: SPACING[3],
+                        fontSize: FONT_SIZES.sm,
+                        fontWeight: FONT_WEIGHTS.medium,
+                      }}
+                    >
+                      ✅ {uploadSuccess}
+                    </div>
+                  )}
+
+                  {uploadError && (
+                    <div
+                      style={{
+                        background: `${COLORS.error}15`,
+                        border: `1px solid ${COLORS.error}`,
+                        color: COLORS.error,
+                        padding: SPACING[2],
+                        borderRadius: BORDER_RADIUS.md,
+                        marginBottom: SPACING[3],
+                        fontSize: FONT_SIZES.sm,
+                        fontWeight: FONT_WEIGHTS.medium,
+                      }}
+                    >
+                      ❌ {uploadError}
+                    </div>
+                  )}
+
+                  <p
+                    style={{
+                      color: COLORS.textSecondary,
+                      fontSize: FONT_SIZES.sm,
+                      marginTop: SPACING[2],
+                    }}
+                  >
+                    📝 <strong>Tipos permitidos:</strong> JPG, PNG, GIF (máximo 2MB)
+                    <br />
+                    💡 <strong>Consejo:</strong> Usa una imagen de 16:9 para mejores resultados
+                  </p>
                 </div>
               </div>
 
@@ -915,6 +1006,9 @@ const ProfesorCursos = () => {
                       nivel: "principiante",
                       estado: "activo",
                     });
+                    setImagenSubida(null);
+                    setUploadSuccess("");
+                    setUploadError("");
                   }}
                   style={{
                     padding: `${SPACING[3]} ${SPACING[6]}`,

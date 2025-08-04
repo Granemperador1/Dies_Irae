@@ -19,11 +19,9 @@ const EstudianteCursos = () => {
   const [cursosInscritos, setCursosInscritos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [filtro, setFiltro] = useState("todos"); // todos, disponibles, inscritos
+  const [filtro, setFiltro] = useState("disponibles"); // disponibles, inscritos, todos
   const [busqueda, setBusqueda] = useState("");
-  const [mostrarModal, setMostrarModal] = useState(false);
-  const [cursoSeleccionado, setCursoSeleccionado] = useState(null);
-  const [codigoInscripcion, setCodigoInscripcion] = useState("");
+
 
   const navigate = useNavigate();
   const { usuario } = useAuth();
@@ -65,24 +63,9 @@ const EstudianteCursos = () => {
   }));
 
   const handleInscribirse = async (curso) => {
-    setCursoSeleccionado(curso);
-    setMostrarModal(true);
-  };
-
-  const confirmarInscripcion = async () => {
-    if (!codigoInscripcion.trim()) {
-      alert("Por favor ingresa el código de inscripción");
-      return;
-    }
-
     try {
-      await api.post(`/cursos/${cursoSeleccionado.id}/inscribirse`, {
-        codigo: codigoInscripcion
-      });
-      
+      await api.post(`/cursos/${curso.id}/inscribirse`);
       alert("¡Inscripción exitosa!");
-      setMostrarModal(false);
-      setCodigoInscripcion("");
       fetchCursos(); // Recargar datos
     } catch (error) {
       console.error("Error al inscribirse:", error);
@@ -118,16 +101,23 @@ const EstudianteCursos = () => {
       return false;
     }
 
-    // Filtrar por estado
+    // Verificar si el estudiante está inscrito en este curso
     const estaInscrito = cursosInscritosNormalizados.some(inscripcion => inscripcion.id === curso.id);
     
+    // Filtrar por tipo de vista
     switch (filtro) {
       case "disponibles":
+        // Solo mostrar cursos en los que NO estás inscrito y están activos
         return !estaInscrito && curso.estado === "activo";
       case "inscritos":
+        // Solo mostrar cursos en los que SÍ estás inscrito
         return estaInscrito;
-      default:
+      case "todos":
+        // Mostrar todos los cursos activos (disponibles e inscritos)
         return curso.estado === "activo";
+      default:
+        // Por defecto, mostrar solo cursos disponibles
+        return !estaInscrito && curso.estado === "activo";
     }
   });
 
@@ -191,7 +181,9 @@ const EstudianteCursos = () => {
                 marginBottom: SPACING[2],
               }}
             >
-              Cursos Disponibles
+              {filtro === "disponibles" ? "Cursos Disponibles" : 
+               filtro === "inscritos" ? "Mis Cursos" : 
+               "Todos los Cursos"}
             </h1>
             <p
               style={{
@@ -199,7 +191,9 @@ const EstudianteCursos = () => {
                 color: COLORS.textSecondary,
               }}
             >
-              Explora y únete a los cursos que te interesan
+              {filtro === "disponibles" ? "Explora y únete a los cursos que te interesan" :
+               filtro === "inscritos" ? "Cursos en los que ya estás inscrito" :
+               "Todos los cursos disponibles e inscritos"}
             </p>
           </div>
         </div>
@@ -224,22 +218,6 @@ const EstudianteCursos = () => {
               border: `1px solid ${COLORS.border}`,
             }}
           >
-            <button
-              onClick={() => setFiltro("todos")}
-              style={{
-                padding: `${SPACING[2]} ${SPACING[4]}`,
-                borderRadius: BORDER_RADIUS.md,
-                border: "none",
-                background: filtro === "todos" ? COLORS.primary : "transparent",
-                color: filtro === "todos" ? COLORS.white : COLORS.text,
-                cursor: "pointer",
-                transition: TRANSITIONS.base,
-                fontSize: FONT_SIZES.sm,
-                fontWeight: FONT_WEIGHTS.medium,
-              }}
-            >
-              Todos
-            </button>
             <button
               onClick={() => setFiltro("disponibles")}
               style={{
@@ -271,6 +249,22 @@ const EstudianteCursos = () => {
               }}
             >
               Mis Cursos
+            </button>
+            <button
+              onClick={() => setFiltro("todos")}
+              style={{
+                padding: `${SPACING[2]} ${SPACING[4]}`,
+                borderRadius: BORDER_RADIUS.md,
+                border: "none",
+                background: filtro === "todos" ? COLORS.primary : "transparent",
+                color: filtro === "todos" ? COLORS.white : COLORS.text,
+                cursor: "pointer",
+                transition: TRANSITIONS.base,
+                fontSize: FONT_SIZES.sm,
+                fontWeight: FONT_WEIGHTS.medium,
+              }}
+            >
+              Todos
             </button>
           </div>
 
@@ -543,113 +537,6 @@ const EstudianteCursos = () => {
           </div>
         )}
       </div>
-
-      {/* Modal de inscripción */}
-      {mostrarModal && (
-        <div
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: "rgba(0, 0, 0, 0.5)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            zIndex: 1000,
-          }}
-        >
-          <div
-            style={{
-              background: COLORS.surface,
-              borderRadius: BORDER_RADIUS.lg,
-              padding: SPACING[8],
-              maxWidth: "500px",
-              width: "90%",
-              boxShadow: SHADOWS.xl,
-            }}
-          >
-            <h2
-              style={{
-                fontSize: FONT_SIZES.xl,
-                fontWeight: FONT_WEIGHTS.bold,
-                marginBottom: SPACING[4],
-                color: COLORS.text,
-              }}
-            >
-              Inscribirse en {cursoSeleccionado?.titulo}
-            </h2>
-            <p
-              style={{
-                fontSize: FONT_SIZES.md,
-                color: COLORS.textSecondary,
-                marginBottom: SPACING[6],
-              }}
-            >
-              Ingresa el código de inscripción proporcionado por tu profesor:
-            </p>
-            <input
-              type="text"
-              placeholder="Código de inscripción"
-              value={codigoInscripcion}
-              onChange={(e) => setCodigoInscripcion(e.target.value)}
-              style={{
-                width: "100%",
-                padding: SPACING[4],
-                borderRadius: BORDER_RADIUS.md,
-                border: `1px solid ${COLORS.border}`,
-                background: COLORS.background,
-                color: COLORS.text,
-                fontSize: FONT_SIZES.md,
-                marginBottom: SPACING[6],
-                outline: "none",
-              }}
-            />
-            <div
-              style={{
-                display: "flex",
-                gap: SPACING[4],
-                justifyContent: "flex-end",
-              }}
-            >
-              <button
-                onClick={() => {
-                  setMostrarModal(false);
-                  setCodigoInscripcion("");
-                }}
-                style={{
-                  padding: `${SPACING[3]} ${SPACING[6]}`,
-                  background: "transparent",
-                  color: COLORS.textSecondary,
-                  border: `1px solid ${COLORS.border}`,
-                  borderRadius: BORDER_RADIUS.md,
-                  cursor: "pointer",
-                  fontSize: FONT_SIZES.md,
-                  fontWeight: FONT_WEIGHTS.medium,
-                }}
-              >
-                Cancelar
-              </button>
-              <button
-                onClick={confirmarInscripcion}
-                style={{
-                  padding: `${SPACING[3]} ${SPACING[6]}`,
-                  background: COLORS.primary,
-                  color: COLORS.white,
-                  border: "none",
-                  borderRadius: BORDER_RADIUS.md,
-                  cursor: "pointer",
-                  fontSize: FONT_SIZES.md,
-                  fontWeight: FONT_WEIGHTS.medium,
-                }}
-              >
-                Inscribirse
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

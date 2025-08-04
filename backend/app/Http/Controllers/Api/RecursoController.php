@@ -35,19 +35,25 @@ class RecursoController extends Controller
                 $query->where('estado', $request->estado);
             }
 
-            // Si es profesor, solo mostrar recursos de sus cursos
-            if (auth()->user()->hasRole('profesor')) {
-                $query->whereHas('curso', function($q) {
-                    $q->where('instructor_id', auth()->id());
-                });
-            }
-
-            // Si es estudiante, solo mostrar recursos activos de cursos en los que esté inscrito
-            if (auth()->user()->hasRole('estudiante')) {
-                $query->where('estado', 'activo')
-                    ->whereHas('curso.inscripciones', function($q) {
-                        $q->where('user_id', auth()->id());
+            // Si el usuario está autenticado, aplicar filtros según su rol
+            if (auth()->check()) {
+                // Si es profesor, solo mostrar recursos de sus cursos
+                if (auth()->user()->hasRole('profesor')) {
+                    $query->whereHas('curso', function($q) {
+                        $q->where('instructor_id', auth()->id());
                     });
+                }
+
+                // Si es estudiante, solo mostrar recursos activos de cursos en los que esté inscrito
+                if (auth()->user()->hasRole('estudiante')) {
+                    $query->where('estado', 'activo')
+                        ->whereHas('curso.inscripciones', function($q) {
+                            $q->where('user_id', auth()->id());
+                        });
+                }
+            } else {
+                // Si no está autenticado, mostrar solo recursos activos
+                $query->where('estado', 'activo');
             }
 
             $recursos = $query->orderBy('created_at', 'desc')->paginate(15);
@@ -200,16 +206,22 @@ class RecursoController extends Controller
                 ->with(['creador'])
                 ->orderBy('created_at', 'desc');
 
-            // Si es profesor, verificar que sea su curso
-            if (auth()->user()->hasRole('profesor')) {
-                $curso = Curso::find($cursoId);
-                if (!$curso || $curso->instructor_id !== auth()->id()) {
-                    return $this->errorResponse('No tienes permisos para ver recursos de este curso', 403);
+            // Si el usuario está autenticado, aplicar filtros según su rol
+            if (auth()->check()) {
+                // Si es profesor, verificar que sea su curso
+                if (auth()->user()->hasRole('profesor')) {
+                    $curso = Curso::find($cursoId);
+                    if (!$curso || $curso->instructor_id !== auth()->id()) {
+                        return $this->errorResponse('No tienes permisos para ver recursos de este curso', 403);
+                    }
                 }
-            }
 
-            // Si es estudiante, solo mostrar recursos activos
-            if (auth()->user()->hasRole('estudiante')) {
+                // Si es estudiante, solo mostrar recursos activos
+                if (auth()->user()->hasRole('estudiante')) {
+                    $query->where('estado', 'activo');
+                }
+            } else {
+                // Si no está autenticado, mostrar solo recursos activos
                 $query->where('estado', 'activo');
             }
 
@@ -230,19 +242,25 @@ class RecursoController extends Controller
                 ->with(['curso', 'creador'])
                 ->orderBy('created_at', 'desc');
 
-            // Si es profesor, solo mostrar recursos de sus cursos
-            if (auth()->user()->hasRole('profesor')) {
-                $query->whereHas('curso', function($q) {
-                    $q->where('instructor_id', auth()->id());
-                });
-            }
-
-            // Si es estudiante, solo mostrar recursos activos
-            if (auth()->user()->hasRole('estudiante')) {
-                $query->where('estado', 'activo')
-                    ->whereHas('curso.inscripciones', function($q) {
-                        $q->where('user_id', auth()->id());
+            // Si el usuario está autenticado, aplicar filtros según su rol
+            if (auth()->check()) {
+                // Si es profesor, solo mostrar recursos de sus cursos
+                if (auth()->user()->hasRole('profesor')) {
+                    $query->whereHas('curso', function($q) {
+                        $q->where('instructor_id', auth()->id());
                     });
+                }
+
+                // Si es estudiante, solo mostrar recursos activos
+                if (auth()->user()->hasRole('estudiante')) {
+                    $query->where('estado', 'activo')
+                        ->whereHas('curso.inscripciones', function($q) {
+                            $q->where('user_id', auth()->id());
+                        });
+                }
+            } else {
+                // Si no está autenticado, mostrar solo recursos activos
+                $query->where('estado', 'activo');
             }
 
             $recursos = $query->get();
@@ -268,19 +286,25 @@ class RecursoController extends Controller
                 });
             }
 
-            // Si es profesor, solo mostrar recursos de sus cursos
-            if (auth()->user()->hasRole('profesor')) {
-                $query->whereHas('curso', function($q) {
-                    $q->where('instructor_id', auth()->id());
-                });
-            }
-
-            // Si es estudiante, solo mostrar recursos activos
-            if (auth()->user()->hasRole('estudiante')) {
-                $query->where('estado', 'activo')
-                    ->whereHas('curso.inscripciones', function($q) {
-                        $q->where('user_id', auth()->id());
+            // Si el usuario está autenticado, aplicar filtros según su rol
+            if (auth()->check()) {
+                // Si es profesor, solo mostrar recursos de sus cursos
+                if (auth()->user()->hasRole('profesor')) {
+                    $query->whereHas('curso', function($q) {
+                        $q->where('instructor_id', auth()->id());
                     });
+                }
+
+                // Si es estudiante, solo mostrar recursos activos
+                if (auth()->user()->hasRole('estudiante')) {
+                    $query->where('estado', 'activo')
+                        ->whereHas('curso.inscripciones', function($q) {
+                            $q->where('user_id', auth()->id());
+                        });
+                }
+            } else {
+                // Si no está autenticado, mostrar solo recursos activos
+                $query->where('estado', 'activo');
             }
 
             $recursos = $query->orderBy('created_at', 'desc')->paginate(15);

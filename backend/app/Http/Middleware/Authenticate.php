@@ -20,7 +20,7 @@ class Authenticate extends Middleware
         if ($request->expectsJson()) {
             return null;
         }
-        return route('login');
+        return '/login';
     }
 
     /**

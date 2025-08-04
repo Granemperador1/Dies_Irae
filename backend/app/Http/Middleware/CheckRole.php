@@ -21,9 +21,13 @@ class CheckRole
 
         $userRoles = $request->user()->roles->pluck('name')->toArray();
         
-        foreach ($roles as $role) {
-            if (in_array($role, $userRoles)) {
-                return $next($request);
+        // Manejar roles múltiples separados por |
+        foreach ($roles as $roleGroup) {
+            $roleArray = explode('|', $roleGroup);
+            foreach ($roleArray as $role) {
+                if (in_array($role, $userRoles)) {
+                    return $next($request);
+                }
             }
         }
 

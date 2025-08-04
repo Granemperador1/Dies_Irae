@@ -1,0 +1,132 @@
+Curso: Buenas Prácticas de Programación en C++
+
+Módulo 1: Introducción a C++
+
+Lección 1: Historia de C++
+
+-   Descripción: Comprender el origen y la evolución de C++.
+
+-   Contenido:
+
+    -   Orígenes de C++: Creado por Bjarne Stroustrup en 1979.
+
+    -   Evolución: De C a C++ y sus versiones (C++11, C++14, C++17,
+        C++20).
+
+    -   Comparación con otros lenguajes: Python, Java.
+
+Lección 2: Instalación y Configuración del Entorno
+
+-   Descripción: Preparar el entorno para programar en C++.
+
+-   Contenido:
+
+    -   Herramientas recomendadas:
+
+        -   IDE: Code::Blocks, Visual Studio, o CLion.
+
+        -   Compilador: GCC o MinGW.
+
+    -   Actividad: Instalar un IDE y configurar un proyecto simple.
+
+Módulo 2: Fundamentos de C++
+
+Lección 1: Sintaxis Básica
+
+-   Descripción: Aprender la estructura básica de un programa en C++.
+
+-   Contenido:
+
+    -   Estructura de un programa: #include, main(), return.
+
+    -   Tipos de datos: int, float, char, bool.
+
+    -   Ejemplo: Programa que imprime "Hola, Mundo".
+
+[]
+
+ 
+
+Lección 2: Control de Flujo
+
+-   Descripción: Usar estructuras de control para dirigir el flujo del
+    programa.
+
+-   Contenido:
+
+    -   Estructuras condicionales: if, else, switch.
+
+    -   Bucles: for, while, do-while.
+
+    -   []Ejemplo: Programa que determina si un número es par o impar.
+
+Módulo 3: Buenas Prácticas de Programación
+
+Lección 1: Estilo de Código
+
+-   Descripción: Adoptar un estilo de código claro y consistente.
+
+-   Contenido:
+
+    -   Convenciones de nomenclatura: nombres descriptivos para
+        variables y funciones.
+
+    -   Ejemplo de nombres: int totalEstudiantes; en lugar de int a;.
+
+    -   Actividad: Refactorizar un código mal escrito.
+
+Lección 2: Comentarios y Documentación
+
+-   Descripción: Importancia de documentar el código.
+
+-   Contenido:
+
+    -   Tipos de comentarios: en línea y de bloque.
+
+    -   Herramientas para generar documentación.
+
+    -   Ejemplo: Agregar comentarios a un programa.
+
+[]
+
+Lección 3: Manejo de Errores
+
+-   Descripción: Estrategias para gestionar errores en el código.
+
+-   Contenido:
+
+    -   Uso de excepciones: try, catch.
+
+    -   Importancia de las aserciones: assert().
+
+    -   Ejemplo: Manejo de una excepción simple.
+
+[]
+
+Módulo 4: Eficiencia y Rendimiento
+
+Lección 1: Optimización del Código
+
+-   Descripción: Mejorar el rendimiento del código.
+
+-   Contenido:
+
+    -   Principios de optimización: evitar cálculos innecesarios.
+
+    -   Análisis de complejidad: entender el tiempo de ejecución.
+
+    -   Ejemplo: Comparar dos enfoques para calcular la suma de números.
+
+Lección 2: Uso Eficiente de Recursos
+
+-   Descripción: Gestionar memoria y recursos adecuadamente.
+
+-   Contenido:
+
+    -   Punteros y referencias: entender su uso.
+
+    -   Prevención de fugas de memoria.
+
+    -   Ejemplo: Crear un arreglo dinámico y liberarlo.
+
+[]

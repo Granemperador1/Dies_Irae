@@ -1,0 +1,165 @@
+Asignatura: Algebra
+
+Tema 1: Ecuaciones Lineales
+
+Conceptos Fundamentales
+
+  Una ecuación lineal es una expresión algebraica que representa una
+  relación lineal entre dos variables. Se puede expresar en varias
+  formas, siendo las más comunes la forma pendiente- intersección y la
+  forma estándar.
+
+Forma Pendiente-Intersección:
+
+y=mx+b donde:
+
+-   m es la pendiente (indicando la inclinación de la línea).
+
+-   b es la intersección en el eje y.
+
+Forma Estándar:
+
+  Ax+By+C=0
+
+  donde A, B y C son constantes y A y B no pueden ser ambos cero La
+  pendiente m se calcula como:
+
+  𝒚𝟐 − 𝒚𝟏
+
+m=
+
+  𝒙𝟐 − 𝒙𝟏
+
+  Esto indica cuánto cambia y por cada unidad que cambia x
+
+Fórmulas o Principios Clave
+
+  Intersección con el eje y: Para encontrar el valor de b, sustituir x=0
+  en la ecuación.
+
+  Intersección con el eje x: Para encontrar el valor de x, sustituir y=0
+  en la ecuación.
+
+Ejemplo Ilustrativo
+
+Resolver la ecuación 2x+3=7:
+
+1.  Restar 3 de ambos lados: 2x=4
+
+2.  Dividir entre 2: x=2
+
+3.  Para encontrar y cuando x=2: y=2(2)+3=7
+
+    -   La solución es (2,7).
+
+  Gráfica: La gráfica de y=2x+3 es una línea recta que cruza el eje y en
+  (0,3) y tiene una pendiente de 2.
+
+Tema 2: Funciones Cuadráticas
+
+Conceptos Fundamentales
+
+  Una función cuadrática es una relación matemática que se expresa como:
+
+  𝑓(𝑋) = 𝑎𝑥² + 𝑏𝑥 + 𝑐
+
+  donde a≠0 La gráfica de esta función es una parábola.
+
+Características de la Parábola:
+
+  Vértice: El punto más alto o bajo de la parábola, dependiendo de si
+  abre hacia arriba o hacia abajo.
+
+  Ejes de Simetría: La línea vertical que pasa por el vértice, dada por
+  𝑥 = − 𝑏
+
+2𝑎
+
+  Raíces: Los puntos donde la parábola cruza el eje x.
+
+Fórmulas o Principios Clave
+
+  Fórmula para las Raíces: 𝑥 = −𝑏±√𝑏2−4𝑎𝑐
+
+  2𝑎
+
+  Discriminante: D=b2−4ac
+
+-   D>0: Dos raíces reales y distintas.
+
+-   D=0: Una raíz real (doble).
+
+-   D<0: No hay raíces reales (raíces complejas).
+
+Ejemplo Ilustrativo
+
+Resolver x2−5x+6=0:
+
+  Identificar a=1, b=−5,c=6.
+
+  Calcular el discriminante: D=(−5)2−4(1)(6)=25−24=1
+
+  Aplicar la fórmula: 𝒙 = 𝟓±𝟏 ⟹ 𝑥1 = 3, 𝑥 = 2
+
+  𝟐
+
+  Gráfica: La gráfica de f(x)=x2−5x+6 es una parábola que abre hacia
+  arriba, con vértice en (2.5,
+
+  −0.25) y raíces en (2,0) y (3,0).
+
+Tema 3: Sistemas de Ecuaciones
+
+Conceptos Fundamentales
+
+  Un sistema de ecuaciones es un conjunto de dos o más ecuaciones que
+  tienen las mismas variables. La solución del sistema es el conjunto de
+  valores que satisface todas las ecuaciones.
+
+Tipos de Sistemas:
+
+-   Consistente: Tiene al menos una solución.
+
+-   Inconsistente: No tiene solución.
+
+-   Dependiente: Tiene infinitas soluciones (las ecuaciones representan
+    la misma línea).
+
+Métodos de Resolución Método de Sustitución:
+
+-   Despejar una variable en una de las ecuaciones.
+
+-   Sustituir esa variable en la otra ecuación.
+
+Método de Eliminación:
+
+-   Multiplicar las ecuaciones si es necesario para alinear
+      coeficientes.
+
+-   Sumar o restar las ecuaciones para eliminar una variable.
+
+Ejemplo Ilustrativo
+
+Resolver el sistema:
+
+  2x+y=10
+
+  x−y=1
+
+Despejamos y de la primera ecuación: y=10−2x.
+
+  Sustituyendo en la segunda ecuación: x−(10−2x) =1 ⟹ 3x−10=1 ⟹ 3x=11 ⟹
+  𝑥 = 11
+
+3
+
+  Sustituyendo x en y=10−2x: y=10 − 2
+
+  (11) = 8
+
+  3 3
+
+Gráfica: Las dos ecuaciones representan líneas en un plano cartesiano, y
+su intersección es el punto
+
+$$\frac{11}{3},\frac{8}{3}$$

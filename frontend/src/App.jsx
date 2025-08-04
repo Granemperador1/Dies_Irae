@@ -14,6 +14,7 @@ import RedireccionPorRol from "./components/RedireccionPorRol";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminUsers from "./pages/AdminUsers";
 import AdminCourses from "./pages/AdminCourses";
+import AdminRecursosPanel from "./pages/AdminRecursosPanel";
 import ProfesorPanel from "./pages/ProfesorPanel";
 import EstudianteDashboard from "./pages/EstudianteDashboard";
 import CalificacionesPanel from "./pages/CalificacionesPanel";
@@ -34,6 +35,7 @@ import EstudianteReservaAsesoria from "./componentes/Asesorias/EstudianteReserva
 import PerfilUsuario from "./pages/PerfilUsuario";
 import ProfesorGestionCurso from "./pages/ProfesorGestionCurso";
 import ProfesorEstudiantes from "./pages/ProfesorEstudiantes";
+import EstudianteCursoDetalle from "./pages/EstudianteCursoDetalle";
 
 // Layout base para la aplicación
 function AppContent() {
@@ -93,6 +95,14 @@ function AppContent() {
                   <h1>Gestión de Inscripciones</h1>
                   <p>Página en desarrollo...</p>
                 </div>
+              </RutaConRol>
+            }
+          />
+          <Route
+            path="/admin/recursos"
+            element={
+              <RutaConRol rolesPermitidos={["admin"]}>
+                <AdminRecursosPanel />
               </RutaConRol>
             }
           />
@@ -241,10 +251,7 @@ function AppContent() {
             path="/estudiante/curso/:id"
             element={
               <RutaConRol rolesPermitidos={["estudiante"]}>
-                <div style={{ padding: "30px", textAlign: "center" }}>
-                  <h1>Detalle del Curso</h1>
-                  <p>Página en desarrollo...</p>
-                </div>
+                <EstudianteCursoDetalle />
               </RutaConRol>
             }
           />

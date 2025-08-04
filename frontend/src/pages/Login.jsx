@@ -118,7 +118,10 @@ const Login = () => {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    // Si es un evento del formulario, prevenir el comportamiento por defecto
+    if (e && e.preventDefault) {
+      e.preventDefault();
+    }
     
     // Validar formulario antes de enviar
     if (!validateForm()) {
@@ -130,6 +133,31 @@ const Login = () => {
 
     try {
       const success = await login(formData.email, formData.password);
+      if (success) {
+        navigate("/dashboard");
+      }
+    } catch (err) {
+      if (err.response?.data?.message) {
+        setError(err.response.data.message);
+      } else if (err.response?.status === 401) {
+        setError(
+          "Credenciales inválidas. Por favor, verifica tu email y contraseña.",
+        );
+      } else {
+        setError("Error al iniciar sesión. Por favor, intenta de nuevo.");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Función para acceso rápido sin validación
+  const handleQuickAccess = async (email, password) => {
+    setLoading(true);
+    setError("");
+
+    try {
+      const success = await login(email, password);
       if (success) {
         navigate("/dashboard");
       }
@@ -259,7 +287,7 @@ const Login = () => {
           <p
             style={{
               color: COLORS.textSecondary,
-              marginBottom: SPACING[8],
+              marginBottom: SPACING[6],
               fontSize: FONT_SIZES.base,
               fontWeight: FONT_WEIGHTS.medium,
               lineHeight: 1.6,
@@ -267,6 +295,200 @@ const Login = () => {
           >
             Inicia sesión para continuar tu aprendizaje
           </p>
+
+          {/* Tarjetas de acceso rápido */}
+          <div
+            style={{
+              marginBottom: SPACING[8],
+              width: "100%",
+            }}
+          >
+            <h3
+              style={{
+                color: COLORS.text,
+                fontSize: FONT_SIZES.lg,
+                fontWeight: FONT_WEIGHTS.semibold,
+                marginBottom: SPACING[3],
+                textAlign: "center",
+              }}
+            >
+              Acceso Rápido para Demostración
+            </h3>
+            <p
+              style={{
+                color: COLORS.textSecondary,
+                fontSize: FONT_SIZES.sm,
+                marginBottom: SPACING[4],
+                textAlign: "center",
+              }}
+            >
+              Haz clic en una tarjeta para acceder directamente
+            </p>
+            
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gridTemplateRows: "auto auto",
+                gap: SPACING[3],
+                marginBottom: SPACING[4],
+              }}
+            >
+              {/* Tarjeta Administrador */}
+              <div
+                onClick={() => !loading && handleQuickAccess("admin@mindschool.com", "password123")}
+                style={{
+                  background: "linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%)",
+                  borderRadius: BORDER_RADIUS.lg,
+                  padding: SPACING[3],
+                  cursor: loading ? "not-allowed" : "pointer",
+                  transition: TRANSITIONS.base,
+                  boxShadow: SHADOWS.md,
+                  border: "none",
+                  color: "white",
+                  textAlign: "center",
+                  position: "relative",
+                  overflow: "hidden",
+                  opacity: loading ? 0.7 : 1,
+                }}
+                onMouseEnter={(e) => {
+                  if (!loading) {
+                    e.target.style.transform = "translateY(-2px)";
+                    e.target.style.boxShadow = SHADOWS.lg;
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  e.target.style.transform = "translateY(0)";
+                  e.target.style.boxShadow = SHADOWS.md;
+                }}
+              >
+                <div style={{ fontSize: "1.5rem", marginBottom: SPACING[1] }}>
+                  {loading ? "⏳" : "👨‍💼"}
+                </div>
+                <h4
+                  style={{
+                    fontSize: FONT_SIZES.sm,
+                    fontWeight: FONT_WEIGHTS.bold,
+                    marginBottom: SPACING[1],
+                  }}
+                >
+                  {loading ? "Conectando..." : "Admin"}
+                </h4>
+                <div
+                  style={{
+                    fontSize: FONT_SIZES.xs,
+                    opacity: 0.8,
+                    fontFamily: "monospace",
+                  }}
+                >
+                  admin@mindschool.com
+                </div>
+              </div>
+
+              {/* Tarjeta Profesor */}
+              <div
+                onClick={() => !loading && handleQuickAccess("profesor@mindschool.com", "password123")}
+                style={{
+                  background: "linear-gradient(135deg, #4ECDC4 0%, #45B7D1 100%)",
+                  borderRadius: BORDER_RADIUS.lg,
+                  padding: SPACING[3],
+                  cursor: loading ? "not-allowed" : "pointer",
+                  transition: TRANSITIONS.base,
+                  boxShadow: SHADOWS.md,
+                  border: "none",
+                  color: "white",
+                  textAlign: "center",
+                  position: "relative",
+                  overflow: "hidden",
+                  opacity: loading ? 0.7 : 1,
+                }}
+                onMouseEnter={(e) => {
+                  if (!loading) {
+                    e.target.style.transform = "translateY(-2px)";
+                    e.target.style.boxShadow = SHADOWS.lg;
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  e.target.style.transform = "translateY(0)";
+                  e.target.style.boxShadow = SHADOWS.md;
+                }}
+              >
+                <div style={{ fontSize: "1.5rem", marginBottom: SPACING[1] }}>
+                  {loading ? "⏳" : "👨‍🏫"}
+                </div>
+                <h4
+                  style={{
+                    fontSize: FONT_SIZES.sm,
+                    fontWeight: FONT_WEIGHTS.bold,
+                    marginBottom: SPACING[1],
+                  }}
+                >
+                  {loading ? "Conectando..." : "Profesor"}
+                </h4>
+                <div
+                  style={{
+                    fontSize: FONT_SIZES.xs,
+                    opacity: 0.8,
+                    fontFamily: "monospace",
+                  }}
+                >
+                  profesor@mindschool.com
+                </div>
+              </div>
+
+              {/* Tarjeta Estudiante */}
+              <div
+                onClick={() => !loading && handleQuickAccess("estudiante@mindschool.com", "password123")}
+                style={{
+                  background: "linear-gradient(135deg, #FFD93D 0%, #FF6B6B 100%)",
+                  borderRadius: BORDER_RADIUS.lg,
+                  padding: SPACING[3],
+                  cursor: loading ? "not-allowed" : "pointer",
+                  transition: TRANSITIONS.base,
+                  boxShadow: SHADOWS.md,
+                  border: "none",
+                  color: "white",
+                  textAlign: "center",
+                  position: "relative",
+                  overflow: "hidden",
+                  opacity: loading ? 0.7 : 1,
+                  gridColumn: "1 / 3", // Ocupa ambas columnas (desde 1 hasta 3)
+                }}
+                onMouseEnter={(e) => {
+                  if (!loading) {
+                    e.target.style.transform = "translateY(-2px)";
+                    e.target.style.boxShadow = SHADOWS.lg;
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  e.target.style.transform = "translateY(0)";
+                  e.target.style.boxShadow = SHADOWS.md;
+                }}
+              >
+                <div style={{ fontSize: "1.5rem", marginBottom: SPACING[1] }}>
+                  {loading ? "⏳" : "👨‍🎓"}
+                </div>
+                <h4
+                  style={{
+                    fontSize: FONT_SIZES.sm,
+                    fontWeight: FONT_WEIGHTS.bold,
+                    marginBottom: SPACING[1],
+                  }}
+                >
+                  {loading ? "Conectando..." : "Estudiante"}
+                </h4>
+                <div
+                  style={{
+                    fontSize: FONT_SIZES.xs,
+                    opacity: 0.8,
+                    fontFamily: "monospace",
+                  }}
+                >
+                  estudiante@mindschool.com
+                </div>
+              </div>
+            </div>
+          </div>
 
           {error && (
   <div

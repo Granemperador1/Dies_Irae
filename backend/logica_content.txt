@@ -1,0 +1,165 @@
+Asignatura 2: Lógica
+
+Tema 1: Silogismos
+
+Conceptos Fundamentales
+
+  Un silogismo es un argumento lógico que consta de dos premisas y una
+  conclusión. Se utiliza para deducir información a partir de
+  afirmaciones generales y específicas.
+
+Estructura del Silogismo:
+
+-   Premisa Mayor: Una afirmación general.
+
+-   Premisa Menor: Una afirmación específica.
+
+-   Conclusión: Deducción que se deriva de las premisas.
+
+Tipos de Silogismos
+
+  Silogismos Categóricos: Se basan en la relación entre categorías.
+  Silogismos Hipotéticos: Se basan en condiciones (si... entonces).
+  Silogismos Disyuntivos: Se basan en opciones (o... o...).
+
+Ejemplo Ilustrativo
+
+  Premisa 1: "Todos los mamíferos son animales".
+
+  Premisa 2: "Todos los perros son mamíferos".
+
+  Conclusión: "Todos los perros son animales".
+
+Tema 2: Negaciones
+
+Conceptos Fundamentales
+
+  La negación es un operador lógico que invierte el valor de verdad de
+  una proposición. Si una proposición es verdadera, su negación es
+  falsa, y viceversa.
+
+-   Símbolo de Negación: Se denota comúnmente como ¬.
+
+Propiedades de la Negación
+
+-   Doble Negación: ¬(¬p) =p.
+
+-   Negación de Conjunciones: ¬(p∧q) =¬p∨¬q
+
+-   Negación de Disyunciones: ¬(p∨q)=¬p∧¬q.
+
+Ejemplo Ilustrativo
+
+  Si p: "Está lloviendo", entonces: ¬p: "No está lloviendo". Si p es
+  verdadero (está lloviendo), ¬p es falso.
+
+Tema 3: Pruebas de Validez
+
+Conceptos Fundamentales
+
+  Las pruebas de validez son métodos utilizados para determinar si un
+  argumento es lógicamente válido. Un argumento es válido si la
+  conclusión necesariamente sigue de las premisas.
+
+-   Importancia de la Validez: Un argumento válido garantiza que si las
+    premisas son verdaderas, la conclusión también lo será.
+
+Métodos de Prueba
+
+  Modus Ponens: Si p implica q y p es verdadero, entonces q es
+  verdadero. Modus Tollens: Si p implica q y q es falso, entonces p es
+  falso.
+
+  Silogismo Hipotético: Si p→q y q→r, entonces p→r.
+
+Ejemplo Ilustrativo
+
+-   Considerar el argumento:
+
+-   Premisa: "Si llueve, entonces la calle está mojada" (p→q).
+
+-   Premisa: "Está lloviendo" (p).
+
+-   Conclusión: "La calle está mojada" (q).
+
++----------+----------------------+--------+--------------------------+
+|   Tema   |   Nombre de la       |   Tipo |   Justificación          |
+|          |   Variable           |   de   |                          |
+|          |                      |   Dato |                          |
++==========+======================+========+==========================+
+| Ec       | T                    | Du     | Permite evaluar cuánto   |
+| uaciones | iempoVideoEcuaciones | ración | tiempo los estudiantes   |
+| Lineales |                      |        | dedican a entender el    |
+|          |                      |        | tema, lo que puede       |
+|          |                      |        | correlacionarse con su   |
+|          |                      |        | rendimiento.             |
++----------+----------------------+--------+--------------------------+
+| Ec       | IntentosResolucion   | Entero | Indica la perseverancia  |
+| uaciones |                      |        | del estudiante y su      |
+| Lineales |                      |        | capacidad para resolver  |
+|          |                      |        | problemas, esencial para |
+|          |                      |        | medir el aprendizaje.    |
++----------+----------------------+--------+--------------------------+
+| Ec       | PuntuaciónPostTest   | D      | Refleja el nivel de      |
+| uaciones |                      | ecimal | comprensión del          |
+| Lineales |                      |        | estudiante tras la       |
+|          |                      |        | práctica, útil para      |
+|          |                      |        | evaluar la efectividad   |
+|          |                      |        |                          |
+|          |                      |        | del recurso.             |
++----------+----------------------+--------+--------------------------+
+| F        | TiempoVideoFunciones | Du     | Mide el tiempo de        |
+| unciones |                      | ración | dedicación a este tema,  |
+| Cua      |                      |        | lo que puede influir en  |
+| dráticas |                      |        | la comprensión y         |
+|          |                      |        | retención del contenido. |
++----------+----------------------+--------+--------------------------+
+| F        | ErroresEnEjercicios  | Entero | Ayuda a identificar      |
+| unciones |                      |        | áreas de dificultad y a  |
+| Cua      |                      |        | ajustar la enseñanza     |
+| dráticas |                      |        | para mejorar el          |
+|          |                      |        | aprendizaje.             |
++----------+----------------------+--------+--------------------------+
+| F        | FrecuenciaAcceso     | Entero | Indica cuántas veces     |
+| unciones |                      |        | accede el estudiante al  |
+| Cua      |                      |        | material, lo que puede   |
+| dráticas |                      |        | relacionarse con su      |
+|          |                      |        | interés                  |
+|          |                      |        |                          |
+|          |                      |        | y compromiso.            |
++----------+----------------------+--------+--------------------------+
+| Sistemas | Tie                  | Du     | Mide el tiempo que       |
+| de       | mpoResolucionSistema | ración | tardan en resolver       |
+| Ec       |                      |        | sistemas, lo que puede   |
+| uaciones |                      |        | indicar su habilidad en  |
+|          |                      |        | este tema.               |
++----------+----------------------+--------+--------------------------+
+| Sistemas | IntentosSistema      | Entero | Refleja la cantidad de   |
+| de       |                      |        | intentos que realiza el  |
+| Ec       |                      |        | estudiante, importante   |
+| uaciones |                      |        | para entender su proceso |
+|          |                      |        | de aprendizaje.          |
++----------+----------------------+--------+--------------------------+
+| Sistemas | Puntuac              | D      | Mide el rendimiento en   |
+| de       | iónEjerciciosSistema | ecimal | ejercicios específicos,  |
+| Ec       |                      |        | esencial para evaluar la |
+| uaciones |                      |        | comprensión del tema.    |
++----------+----------------------+--------+--------------------------+
+| Lógica   | TiempoVideoLogica    | Du     | Permite analizar el      |
+|          |                      | ración | tiempo dedicado a la     |
+|          |                      |        | lógica, lo que puede     |
+|          |                      |        | afectar el dominio de la |
+|          |                      |        | materia.                 |
++----------+----------------------+--------+--------------------------+
+| Lógica   | ErroresSilogismos    | Entero | Indica la cantidad de    |
+|          |                      |        | errores en la resolución |
+|          |                      |        | de silogismos, útil para |
+|          |                      |        | identificar áreas de     |
+|          |                      |        | mejora.                  |
++----------+----------------------+--------+--------------------------+
+| Lógica   | FrecuenciaPractica   | Entero | Mide cuántas veces el    |
+|          |                      |        | estudiante practica, lo  |
+|          |                      |        | que puede                |
+|          |                      |        | correlacionarse con su   |
+|          |                      |        | éxito en la materia.     |
++----------+----------------------+--------+--------------------------+

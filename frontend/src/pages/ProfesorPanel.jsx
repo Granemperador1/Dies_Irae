@@ -138,7 +138,7 @@ function ProfesorPanel() {
             id: curso.id,
             nombre: curso.titulo,
             imagen:
-              curso.imagen ||
+              curso.imagen_url ||
               "https://images.unsplash.com/photo-1596495577886-d920f1fb7238?q=80&w=2074",
             grupos: [
               {

@@ -20,24 +20,13 @@ use App\Http\Controllers\Api\RecursoController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Api\ContactoPublicoController;
 use App\Http\Controllers\Api\AsesoriaController;
+use App\Http\Controllers\Api\FileUploadController;
 
 // Rutas de autenticación
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
-// Rutas públicas de consulta
-Route::apiResource('cursos', CursoController::class)->only(['index', 'show']);
-Route::get('/cursos/{curso}/lecciones', [LeccionController::class, 'cursoLecciones']);
-Route::get('/cursos/{curso}/multimedia', [MultimediaController::class, 'cursoMultimedia']);
 
-// Ruta pública para listar profesores (para asesorías)
-use App\Models\User;
-Route::get('/profesores', function () {
-    return User::role('profesor')->select('id', 'name', 'email')->get();
-});
-
-// Ruta pública para contacto
-Route::post('/contacto', [ContactoPublicoController::class, 'store']);
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     $user = $request->user();
@@ -60,7 +49,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/notificaciones/{id}', [\App\Http\Controllers\Api\NotificationController::class, 'destroy']);
     
     // Cursos (todas las operaciones, incluyendo index y show)
-    Route::apiResource('cursos', CursoController::class);
+    Route::apiResource('cursos', CursoController::class)->except(['index', 'show']);
+    Route::get('/cursos', [CursoController::class, 'index']);
+    Route::get('/cursos/{curso}', [CursoController::class, 'show']);
     
     // Lecciones (todas las operaciones)
     Route::apiResource('lecciones', LeccionController::class);
@@ -95,12 +86,14 @@ Route::middleware('auth:sanctum')->group(function () {
     });
     
     // Asistencias
-    Route::middleware('role:admin')->group(function () {
+    Route::middleware('role:admin|profesor')->group(function () {
         Route::apiResource('asistencias', AsistenciaController::class);
         Route::get('/cursos/{curso}/asistencias', [AsistenciaController::class, 'cursoAsistencias']);
         Route::get('/estudiantes/{estudiante}/asistencias', [AsistenciaController::class, 'estudianteAsistencias']);
         Route::get('/cursos/{curso}/asistencias/estadisticas', [AsistenciaController::class, 'estadisticasCurso']);
     });
+    
+
     
     // Recursos
     Route::apiResource('recursos', RecursoController::class);
@@ -213,4 +206,9 @@ if (app()->environment(['local', 'testing'])) {
 Route::middleware(['auth:sanctum', 'role:profesor'])->group(function () {
     Route::get('/profesor/cursos/{curso}/exportar-estudiantes', [ProfesorController::class, 'exportarEstudiantesCurso']);
     Route::get('/profesor/cursos/{curso}/exportar-calificaciones', [ProfesorController::class, 'exportarCalificacionesCurso']);
+});
+
+// Rutas protegidas para archivos
+Route::middleware('auth:sanctum')->group(function () {
+    Route::delete('/files/delete', [FileUploadController::class, 'deleteFile']);
 });

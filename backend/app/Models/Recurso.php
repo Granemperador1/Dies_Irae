@@ -9,7 +9,7 @@ class Recurso extends Model
 {
     use HasFactory;
 
-    protected $table = 'recursos';
+    protected $table = 'recursos_adicionales';
     protected $fillable = [
         'titulo',
         'descripcion',

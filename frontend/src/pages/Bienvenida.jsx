@@ -569,19 +569,26 @@ const Bienvenida = () => {
         >
           <h1
             style={{
-              color: "#3B82F6",
+              background: "linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 50%, #45B7D1 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
               fontSize: 38,
               fontWeight: 900,
               margin: 0,
               letterSpacing: 1,
               lineHeight: 1.1,
+              textShadow: "0 2px 4px rgba(0,0,0,0.1)",
             }}
           >
             ¡Transforma tu aprendizaje con MindSchool!
           </h1>
           <h2
             style={{
-              color: "#e0e7ef",
+              background: "linear-gradient(90deg, #FFD93D 0%, #FF6B6B 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
               fontSize: 20,
               fontWeight: 500,
               margin: 0,
@@ -635,7 +642,16 @@ const Bienvenida = () => {
 
       {/* BENEFICIOS: ¿Por qué MindSchool? */}
       <section style={{ width: '100%', maxWidth: 1200, margin: '32px auto 0 auto', padding: '32px 18px', background: 'rgba(34,46,58,0.96)', borderRadius: 28, boxShadow: '0 6px 32px #1e293b55', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
-        <h2 style={{ color: '#bae6fd', fontWeight: 800, fontSize: 26, marginBottom: 8, letterSpacing: 1 }}>¿Por qué MindSchool?</h2>
+        <h2 style={{ 
+          background: "linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          backgroundClip: "text",
+          fontWeight: 800, 
+          fontSize: 26, 
+          marginBottom: 8, 
+          letterSpacing: 1 
+        }}>¿Por qué MindSchool?</h2>
         {beneficios.map((b, i) => (
           <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             <span style={{ fontSize: 38, marginRight: 8, filter: 'drop-shadow(0 2px 8px #fff5)' }}>{b.icon}</span>
@@ -646,13 +662,30 @@ const Bienvenida = () => {
 
       {/* QUIZ DE ORIENTACIÓN */}
       <section style={{ width: '100%', maxWidth: 1200, margin: '32px auto 0 auto', padding: '32px 18px', background: 'rgba(59,130,246,0.10)', borderRadius: 28, boxShadow: '0 4px 24px #2563eb22', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 340 }}>
-        <h2 style={{ color: '#3B82F6', fontWeight: 800, fontSize: 24, marginBottom: 8 }}>¿No sabes por dónde empezar?</h2>
+        <h2 style={{ 
+          background: "linear-gradient(90deg, #FFD93D 0%, #FF6B6B 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          backgroundClip: "text",
+          fontWeight: 800, 
+          fontSize: 24, 
+          marginBottom: 8 
+        }}>¿No sabes por dónde empezar?</h2>
         <QuizOrientacion />
       </section>
 
       {/* TESTIMONIOS */}
       <section style={{ width: '100%', maxWidth: 1200, margin: '32px auto 0 auto', padding: '32px 18px', background: 'rgba(34,46,58,0.96)', borderRadius: 28, boxShadow: '0 6px 32px #1e293b55', display: 'flex', flexDirection: 'column', alignItems: 'center', minHeight: 340, gap: 18 }}>
-        <h2 style={{ color: '#bae6fd', fontWeight: 800, fontSize: 26, marginBottom: 8, letterSpacing: 1 }}>Testimonios</h2>
+        <h2 style={{ 
+          background: "linear-gradient(135deg, #4ECDC4 0%, #45B7D1 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          backgroundClip: "text",
+          fontWeight: 800, 
+          fontSize: 26, 
+          marginBottom: 8, 
+          letterSpacing: 1 
+        }}>Testimonios</h2>
         {/* ...carrusel de testimonios... */}
         <div style={{ width: "100%", maxWidth: 420, minHeight: 220 }}>
             {/* Aquí va el carrusel de testimonios existente */}
@@ -843,7 +876,16 @@ const Bienvenida = () => {
         {cursosDestacados.map((curso, idx) => (
           <div key={curso.nombre} className="card-curso" style={{ background: '#fff', borderRadius: 18, boxShadow: '0 2px 12px #2563eb22', padding: '18px 12px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, minHeight: 180, width: '100%', maxWidth: 320, margin: '0 auto', transition: 'transform 0.18s, box-shadow 0.18s', cursor: 'pointer' }}>
             <img src={curso.imagen} alt={curso.nombre} style={{ width: '100%', height: 90, objectFit: 'cover', borderRadius: 12, marginBottom: 8 }} loading="lazy" />
-            <div style={{ color: '#3B82F6', fontWeight: 800, fontSize: 20, textAlign: 'center', marginBottom: 4 }}>{curso.nombre}</div>
+            <div style={{ 
+              background: "linear-gradient(90deg, #FFD93D 0%, #FF6B6B 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+              fontWeight: 800, 
+              fontSize: 20, 
+              textAlign: 'center', 
+              marginBottom: 4 
+            }}>{curso.nombre}</div>
             <div style={{ color: '#222e3a', fontSize: 15, textAlign: 'center' }}>{curso.descripcion}</div>
           </div>
         ))}
@@ -914,7 +956,10 @@ const Bienvenida = () => {
         >
           <h2
             style={{
-              color: "#3B82F6",
+              background: "linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 50%, #45B7D1 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
               fontWeight: 800,
               fontSize: 32,
               marginBottom: 18,
@@ -1006,7 +1051,15 @@ const Bienvenida = () => {
             padding: 24,
           }}
         >
-          <h2 style={{ color: "#2563EB", fontWeight: 800, fontSize: 24, marginBottom: 12 }}>
+          <h2 style={{ 
+            background: "linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            backgroundClip: "text",
+            fontWeight: 800, 
+            fontSize: 24, 
+            marginBottom: 12 
+          }}>
             Contáctanos
           </h2>
           <form
@@ -1212,7 +1265,15 @@ const Bienvenida = () => {
           Hecho con <span style={{ color: "#ef4444", fontSize: 22, verticalAlign: "middle" }}>♥</span> para la educación
         </div>
         <div style={{ fontSize: 15, marginBottom: 12 }}>
+          <span style={{
+          background: "linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 50%, #45B7D1 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          backgroundClip: "text",
+          fontWeight: 700
+        }}>
           &copy; {new Date().getFullYear()} MindSchool. Todos los derechos reservados.
+        </span>
         </div>
         <div style={{ display: "flex", justifyContent: "center", gap: 24, flexWrap: "wrap", fontSize: 15 }}>
           <a href="/aviso-legal" style={{ color: "#60a5fa", textDecoration: "none" }}>Aviso legal</a>

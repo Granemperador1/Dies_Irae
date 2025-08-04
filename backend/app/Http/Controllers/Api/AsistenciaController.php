@@ -39,6 +39,13 @@ class AsistenciaController extends Controller
                 $query->where('estado', $request->estado);
             }
 
+            // Filtro por nombre de estudiante
+            if ($request->has('estudiante_nombre')) {
+                $query->whereHas('estudiante', function($q) use ($request) {
+                    $q->where('name', 'like', '%' . $request->estudiante_nombre . '%');
+                });
+            }
+
             // Si es profesor, solo mostrar asistencias de sus cursos
             if (auth()->user()->hasRole('profesor')) {
                 $query->whereHas('curso', function($q) {

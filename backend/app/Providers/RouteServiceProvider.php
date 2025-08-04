@@ -44,9 +44,14 @@ class RouteServiceProvider extends ServiceProvider
     });
 
         $this->routes(function () {
+            // Rutas protegidas de la API (con autenticación)
             Route::middleware('api')
                 ->prefix('api')
                 ->group(base_path('routes/api.php'));
+
+            // Rutas públicas de la API (sin autenticación) - cargar después para que tengan prioridad
+            Route::prefix('api')
+                ->group(base_path('routes/api-public.php'));
 
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));

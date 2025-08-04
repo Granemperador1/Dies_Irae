@@ -7,6 +7,7 @@ const api = axios.create({
   timeout: config.TIMEOUT,
   headers: {
     "Content-Type": "application/json",
+    "Accept": "application/json",
   },
 });
 

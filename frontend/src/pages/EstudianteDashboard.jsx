@@ -819,6 +819,171 @@ const EstudianteDashboard = () => {
         </div>
       </div>
 
+      {/* Modal de detalles de materia */}
+      {showMateriaModal && selectedMateria && (
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background: COLORS.overlay,
+            backdropFilter: "blur(8px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 2000,
+            padding: SPACING[5],
+          }}
+        >
+          <div
+            style={{
+              background: COLORS.surface,
+              borderRadius: BORDER_RADIUS.lg,
+              padding: SPACING[6],
+              maxWidth: 600,
+              width: "100%",
+              maxHeight: "90vh",
+              overflow: "auto",
+              position: "relative",
+              boxShadow: SHADOWS.xl,
+            }}
+          >
+            {/* Botón cerrar */}
+            <button
+              onClick={() => {
+                setShowMateriaModal(false);
+                setSelectedMateria(null);
+              }}
+              style={{
+                position: "absolute",
+                top: SPACING[4],
+                right: SPACING[4],
+                background: "none",
+                border: "none",
+                fontSize: "24px",
+                cursor: "pointer",
+                color: COLORS.textSecondary,
+                zIndex: 1,
+              }}
+            >
+              ×
+            </button>
+
+            {/* Contenido del modal */}
+            <div style={{ marginTop: SPACING[2] }}>
+              <div style={{ textAlign: "center", marginBottom: SPACING[6] }}>
+                <img
+                  src={
+                    selectedMateria.imagen ||
+                    "https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=2080"
+                  }
+                  alt={selectedMateria.nombre}
+                  style={{
+                    width: "100%",
+                    maxWidth: 400,
+                    height: 200,
+                    objectFit: "cover",
+                    borderRadius: BORDER_RADIUS.md,
+                    marginBottom: SPACING[4],
+                  }}
+                />
+                <h2
+                  style={{
+                    fontSize: FONT_SIZES["2xl"],
+                    fontWeight: FONT_WEIGHTS.bold,
+                    color: COLORS.text,
+                    marginBottom: SPACING[2],
+                  }}
+                >
+                  {selectedMateria.nombre}
+                </h2>
+                <p
+                  style={{
+                    color: COLORS.textSecondary,
+                    fontSize: FONT_SIZES.lg,
+                    lineHeight: 1.6,
+                  }}
+                >
+                  {selectedMateria.descripcion || "Descripción del curso no disponible"}
+                </p>
+              </div>
+
+              {/* Información del curso */}
+              <div style={{ marginBottom: SPACING[6] }}>
+                <h3
+                  style={{
+                    fontSize: FONT_SIZES.xl,
+                    fontWeight: FONT_WEIGHTS.semibold,
+                    color: COLORS.text,
+                    marginBottom: SPACING[4],
+                  }}
+                >
+                  Información del Curso
+                </h3>
+                <div style={{ display: "grid", gap: SPACING[3] }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", padding: SPACING[3], background: COLORS.background, borderRadius: BORDER_RADIUS.sm }}>
+                    <span style={{ color: COLORS.textSecondary }}>Instructor:</span>
+                    <span style={{ fontWeight: FONT_WEIGHTS.medium }}>{selectedMateria.instructor?.name || "No asignado"}</span>
+                  </div>
+                  <div style={{ display: "flex", justifyContent: "space-between", padding: SPACING[3], background: COLORS.background, borderRadius: BORDER_RADIUS.sm }}>
+                    <span style={{ color: COLORS.textSecondary }}>Duración:</span>
+                    <span style={{ fontWeight: FONT_WEIGHTS.medium }}>{selectedMateria.duracion || "No especificada"}</span>
+                  </div>
+                  <div style={{ display: "flex", justifyContent: "space-between", padding: SPACING[3], background: COLORS.background, borderRadius: BORDER_RADIUS.sm }}>
+                    <span style={{ color: COLORS.textSecondary }}>Estado:</span>
+                    <span style={{ fontWeight: FONT_WEIGHTS.medium, color: COLORS.accent }}>Activo</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Botones de acción */}
+              <div style={{ display: "flex", gap: SPACING[3], justifyContent: "center" }}>
+                <button
+                  onClick={() => {
+                    // Navegar al contenido del curso
+                    window.location.href = `/estudiante/curso/${selectedMateria.id}`;
+                  }}
+                  style={{
+                    background: COLORS.primary,
+                    color: COLORS.surface,
+                    border: "none",
+                    borderRadius: BORDER_RADIUS.md,
+                    padding: `${SPACING[3]} ${SPACING[6]}`,
+                    fontSize: FONT_SIZES.base,
+                    fontWeight: FONT_WEIGHTS.semibold,
+                    cursor: "pointer",
+                    transition: TRANSITIONS.base,
+                  }}
+                >
+                  Ver Contenido del Curso
+                </button>
+                <button
+                  onClick={() => {
+                    setShowMateriaModal(false);
+                    setSelectedMateria(null);
+                  }}
+                  style={{
+                    background: "transparent",
+                    color: COLORS.text,
+                    border: `1px solid ${COLORS.border}`,
+                    borderRadius: BORDER_RADIUS.md,
+                    padding: `${SPACING[3]} ${SPACING[6]}`,
+                    fontSize: FONT_SIZES.base,
+                    fontWeight: FONT_WEIGHTS.semibold,
+                    cursor: "pointer",
+                    transition: TRANSITIONS.base,
+                  }}
+                >
+                  Cerrar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Modal de detalles de tarea */}
       {showTareaModal && selectedTarea && (
         <div
@@ -1190,7 +1355,13 @@ const EstudianteDashboard = () => {
                 ←
               </button>
             )}
-            <h2 style={{ color: "#1e293b", marginBottom: 16 }}>Bienvenido a MindSchool</h2>
+            <h2 style={{ 
+          background: "linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 50%, #45B7D1 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          backgroundClip: "text",
+          marginBottom: 16 
+        }}>Bienvenido a MindSchool</h2>
             {payStep === 0 && (
               <>
                 <p style={{ color: "#475569", marginBottom: 24 }}>

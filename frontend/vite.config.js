@@ -11,6 +11,13 @@ export default defineConfig({
     allowedHosts: [
       "hunting-blah-humanities-wow.trycloudflare.com"
     ],
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+        secure: false,
+      }
+    }
   },
   build: {
     outDir: "dist",

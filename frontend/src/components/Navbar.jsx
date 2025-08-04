@@ -41,7 +41,14 @@ const CartaBienvenidaModal = ({ open, mensaje, onClose }) => {
         animation: "cartaAnimada 0.7s cubic-bezier(.68,-0.55,.27,1.55)"
       }}>
         <div style={{ fontSize: 60, marginBottom: 12, color: "#007bff" }}>📬</div>
-        <h2 style={{ color: "#fff", marginBottom: 18, fontWeight: 700 }}>¡Bienvenido a MindSchool!</h2>
+        <h2 style={{ 
+          background: "linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 50%, #45B7D1 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          backgroundClip: "text",
+          marginBottom: 18, 
+          fontWeight: 700 
+        }}>¡Bienvenido a MindSchool!</h2>
         <div style={{ color: "#b0b8c1", whiteSpace: "pre-line", fontSize: 17, marginBottom: 24, lineHeight: 1.6 }}>
           {mensaje}
         </div>
@@ -272,12 +279,12 @@ const Navbar = () => {
                     Asistencias
                   </Link>
                   <Link
-                    to="/recursos"
+                    to="/admin/recursos"
                     style={navLinkStyle}
                     onMouseEnter={navLinkHover}
                     onMouseLeave={navLinkUnhover}
                   >
-                    Recursos
+                    Gestión de Recursos
                   </Link>
                   <Link
                     to="/mensajes"

@@ -36,6 +36,8 @@ class CursoController extends Controller
         $this->cursoRepositorio = $cursoRepositorio;
     }
 
+
+
     /**
      * Obtiene listado paginado de cursos con filtros opcionales
      * 
@@ -525,26 +527,32 @@ class CursoController extends Controller
     }
 
     /**
-     * Inscribir alumno sin requerir código de invitación
+     * Inscribir alumno directamente sin código de invitación
      */
     public function inscribirConCodigo(Request $request, $idCurso)
     {
         $curso = Curso::findOrFail($idCurso);
         $usuario = $request->user();
+        
         // Validar que sea estudiante
         if (!$usuario->hasRole('estudiante')) {
             return $this->errorResponse('Solo los estudiantes pueden inscribirse', 400);
         }
+        
         // Validar si ya está inscrito
         if ($curso->alumnos()->where('users.id', $usuario->id)->exists()) {
             return $this->errorResponse('Ya estás inscrito en el curso', 409);
         }
-        $curso->alumnos()->attach($usuario->id, ['tipo_acceso' => 'invitacion']);
+        
+        // Inscribir al estudiante directamente
+        $curso->alumnos()->attach($usuario->id, ['tipo_acceso' => 'directo']);
+        
         // Crear inscripción en la tabla inscripciones si no existe
         \App\Models\Inscripcion::firstOrCreate(
             ['user_id' => $usuario->id, 'curso_id' => $curso->id],
             ['estado' => 'activo', 'fecha_inscripcion' => now(), 'progreso' => 0]
         );
+        
         return $this->successResponse(null, 'Inscripción exitosa');
     }
 } 

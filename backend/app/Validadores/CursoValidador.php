@@ -81,7 +81,8 @@ class CursoValidador
             'fecha_desde' => 'nullable|date|before_or_equal:today',
             'fecha_hasta' => 'nullable|date|after_or_equal:fecha_desde',
             'orden' => 'nullable|string|in:titulo,precio,duracion,created_at,updated_at',
-            'direccion' => 'nullable|string|in:asc,desc'
+            'direccion' => 'nullable|string|in:asc,desc',
+            'per_page' => 'nullable|integer|min:1|max:1000'
         ];
     }
 

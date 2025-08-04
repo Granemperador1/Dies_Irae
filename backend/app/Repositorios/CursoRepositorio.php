@@ -22,6 +22,8 @@ class CursoRepositorio
     private const TIEMPO_CACHE_DETALLE = 1800; // 30 minutos
     private const ELEMENTOS_POR_PAGINA = 12;
 
+
+
     /**
      * Obtiene listado paginado de cursos con filtros
      * 
@@ -43,7 +45,10 @@ class CursoRepositorio
             // Aplicar ordenamiento
             $consulta->orderBy($orden, $direccion);
             
-            return $consulta->paginate(self::ELEMENTOS_POR_PAGINA);
+            // Obtener número de elementos por página
+            $perPage = $filtros['per_page'] ?? self::ELEMENTOS_POR_PAGINA;
+            
+            return $consulta->paginate($perPage);
         });
     }
 
@@ -229,7 +234,7 @@ class CursoRepositorio
     private function construirConsultaBase()
     {
         return Curso::with(['instructor:id,name', 'lecciones:id,curso_id,titulo'])
-            ->select(['id', 'titulo', 'descripcion', 'duracion', 'nivel', 'precio', 'estado', 'instructor_id', 'created_at'])
+            ->select(['id', 'titulo', 'descripcion', 'duracion', 'nivel', 'precio', 'estado', 'instructor_id', 'imagen_url', 'created_at'])
             ->where('estado', 'activo');
     }
 
@@ -299,18 +304,8 @@ class CursoRepositorio
      */
     private function limpiarCacheListado(): void
     {
-        // Limpiar todas las claves de caché que empiecen con 'cursos_listado_'
-        $claves = [
-            'cursos_listado_*',
-            'cursos_populares_*',
-            'cursos_instructor_*',
-            'busqueda_cursos_*',
-            'estadisticas_cursos'
-        ];
-        
-        foreach ($claves as $patron) {
-            Cache::flush();
-        }
+        // Limpiar todo el caché para asegurar que se vean los nuevos cursos
+        Cache::flush();
     }
 
     /**
